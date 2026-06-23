@@ -1,0 +1,159 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const mecaUrl = 'https://www.meca.se/hitta-verkstad/sollebrunn/sollebrunns-bilverkstad-ab';
+const phoneHref = 'tel:+4632283077';
+const phone = '0322-83 077';
+
+const services = [
+  {
+    title: 'Bilservice',
+    short: 'Oljebyte, filter och löpande underhåll för alla bilmärken.',
+    body: 'Regelbundet underhåll och service för alla bilmärken, gamla som nya. Vi utför oljebyte, filterbyten, kontroll av bromsar, belysning och övriga system.',
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+  },
+  {
+    title: 'Reparationer',
+    short: 'Bromsar, avgassystem, batteri och övriga reparationer.',
+    body: 'Vi hjälper dig med det mesta, från mindre reparationer till mer avancerade ingrepp. Bromsar, avgassystem, bilbatteri, lampor och mer.',
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.64 5.64l2.12 2.12M16.24 16.24l2.12 2.12M5.64 18.36l2.12-2.12M16.24 7.76l2.12-2.12"/></svg>`,
+  },
+  {
+    title: 'Felsökning och diagnostik',
+    short: 'Modern felsökning och diagnostik för alla bilmärken.',
+    body: 'Ibland vet man inte vad som är fel. Vi använder modern diagnostikutrustning för att hitta felet och ge dig en tydlig bild av vad som behöver åtgärdas.',
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M11 8v3l2 2"/></svg>`,
+  },
+  {
+    title: 'Kamremsbyte',
+    short: 'Kamremsbyte enligt tillverkarens intervaller.',
+    body: 'Kamremmen är en kritisk komponent. Vi utför kamremsbyten enligt tillverkarens intervaller och kontrollerar samtidigt övriga relaterade delar.',
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3a4 4 0 0 1 0 5.5"/><path d="M12 3a4 4 0 0 0 0 5.5"/><path d="M12 16.5a4 4 0 0 1 0-5.5"/><path d="M12 16.5a4 4 0 0 0 0-5.5"/><circle cx="12" cy="12" r="9"/></svg>`,
+  },
+  {
+    title: 'Bromsar',
+    short: 'Bromsbesiktning, belägg, skivor och hydraulsystem.',
+    body: 'Bromssystemet är avgörande för din säkerhet. Vi besiktigar, byter bromsbelägg, skivor och hydraulsystem vid behov.',
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>`,
+  },
+  {
+    title: 'Däckbyte',
+    short: 'Snabb däckservice och däckförsäljning i alla dimensioner.',
+    body: 'Säsongens däckbyte, snabbt och med korrekt moment. Vi hjälper dig med däck till de flesta dimensioner och bilmärken.',
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>`,
+  },
+  {
+    title: 'Däckhotell / däckförvaring',
+    short: 'Säker förvaring av dina däck mellan säsongerna.',
+    body: 'Vi förvarar dina däck mellan säsongerna. Skicket kontrolleras och däcken märks och lagras säkert hos oss.',
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M2 11h20M6 7V5M10 7V5M14 7V5M18 7V5"/><path d="M6 17v2M10 17v2M14 17v2M18 17v2"/></svg>`,
+  },
+  {
+    title: 'Däck och fälg',
+    short: 'Däck och fälg i alla prisklasser och dimensioner.',
+    body: 'Vi erbjuder däck och fälg i de flesta dimensioner och prisklasser och bra leverantörer. Se hit för rätt pris.',
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>`,
+  },
+  {
+    title: 'Hjulinställning',
+    short: 'Precisionsinställning för körkänsla och däckslitage.',
+    body: 'Om bilen drar åt sidan, ratten inte är rak, eller däcken slits onormalt kan hjulinställningen behöva justeras. Vi mäter och ställer in med precision.',
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="2"/><path d="m4.93 4.93 2.83 2.83M16.24 16.24l2.83 2.83"/></svg>`,
+  },
+  {
+    title: 'AC-service',
+    short: 'Kontroll, påfyllning och reparation av klimatsystem.',
+    body: 'Klimatanläggningen behöver regelbundet underhåll för att fungera optimalt. Vi kontrollerar, fyller på och reparerar AC-system.',
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M12 2l3 3M12 2L9 5M12 22l3-3M12 22L9 19"/><path d="M2 12h20M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/><path d="M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>`,
+  },
+  {
+    title: 'Släpkärror och hästtransporter',
+    short: 'Service och reparation av släpkärror och hästtransporter.',
+    body: 'Vi tar emot och hjälper till med släpkärror och hästtransporter för reparation och service.',
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h12a2 2 0 0 1 2 2v1H2v-1a2 2 0 0 1 2-2z"/><path d="M2 18h14v2H2z"/><circle cx="5" cy="20" r="2"/><circle cx="15" cy="20" r="2"/><path d="M16 14V8a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v6"/></svg>`,
+  },
+  {
+    title: 'Övriga reparationer',
+    short: 'Fråga oss, vi hjälper med det mesta.',
+    body: 'Utöver ovanstående hjälper vi med det mesta som dyker upp. Ring gärna och fråga, ofta kan vi ge direkt besked.',
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/><path d="M12 13v4M10 15h4"/></svg>`,
+  },
+];
+---
+
+<Layout
+  title="Tjänster – Sollebrunns Bilverkstad AB"
+  description="Vi erbjuder bilservice, reparationer, felsökning, kamremsbyte, bromsar, däck, hjulinställning och AC-service i Sollebrunn. Ring 0322-83 077."
+>
+  <Nav />
+
+  <main>
+    <!-- Page header -->
+    <section class="bg-[#1C1C1E] py-14 md:py-18">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <nav class="text-xs text-[#6B6B6B] mb-4" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-white transition-colors">Hem</a>
+          <span class="mx-2">›</span>
+          <span class="text-white">Tjänster</span>
+        </nav>
+        <h1 class="text-3xl md:text-4xl font-800 text-white tracking-tight mb-3">Vad vi hjälper dig med</h1>
+        <p class="text-sm text-[#9A9A9A] max-w-lg">
+          Vi erbjuder ett brett utbud av tjänster för din bil, från löpande service till avancerade reparationer. Alla bilmärken.
+        </p>
+      </div>
+    </section>
+
+    <!-- Services grid -->
+    <section class="py-14 md:py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {services.map(service => (
+            <div class="flex items-start gap-4 bg-[#F5F5F3] hover:bg-[#EDEDED] rounded-xl p-6 transition-all duration-200 group">
+              <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-white flex items-center justify-center text-[#D4531A] group-hover:text-[#B8431A] transition-colors mt-0.5" aria-hidden="true" set:html={service.icon} />
+              <div>
+                <h2 class="font-700 text-[#1C1C1E] mb-1.5 text-sm">{service.title}</h2>
+                <p class="text-xs text-[#6B6B6B] leading-relaxed mb-2">{service.short}</p>
+                <p class="text-xs text-[#4A4A4A] leading-relaxed">{service.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-14 bg-[#F5F5F3]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="bg-[#1C1C1E] rounded-2xl p-8 md:p-10 text-center">
+          <h2 class="text-xl font-800 text-white mb-2">Prata med oss direkt</h2>
+          <p class="text-sm text-[#9A9A9A] mb-6 max-w-sm mx-auto">
+            Är du osäker på vad du behöver? Ring så hjälper vi dig att reda ut det.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <a
+              href={phoneHref}
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#D4531A] hover:bg-[#E55A20] text-white text-sm font-700 rounded transition-colors"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.55h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Ring {phone}
+            </a>
+            <a
+              href={mecaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 text-white text-sm font-600 rounded border border-white/25 backdrop-blur-sm transition-colors"
+            >
+              Boka via MECA
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
