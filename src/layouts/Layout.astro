@@ -7,11 +7,53 @@ interface Props {
   canonical?: string;
 }
 
+const siteUrl = 'https://sollebrunnsbil.se';
+const defaultSocialImage = `${siteUrl}/assets/workshop-hero-2.jpg`;
+
 const {
   title,
-  description = 'Sollebrunns Bilverkstad AB – bilservice, reparationer, däck och felsökning i Sollebrunn. Ansluten MECA-verkstad.',
+  description = 'Sollebrunns Bilverkstad AB - bilservice, reparationer, däck och felsökning i Sollebrunn. Ansluten MECA-verkstad.',
   canonical = Astro.url.href,
 } = Astro.props;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRepair',
+  '@id': `${siteUrl}/#autorepair`,
+  name: 'Sollebrunns Bilverkstad AB',
+  url: siteUrl,
+  image: defaultSocialImage,
+  telephone: '+4632283077',
+  email: 'sollebrunn@mecabilservice.se',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Centrumgatan 5',
+    postalCode: '441 70',
+    addressLocality: 'Sollebrunn',
+    addressCountry: 'SE',
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+      opens: '08:00',
+      closes: '12:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+      opens: '13:00',
+      closes: '17:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'Friday',
+      opens: '08:00',
+      closes: '12:00',
+    },
+  ],
+  sameAs: ['https://www.meca.se/hitta-verkstad/sollebrunn/sollebrunns-bilverkstad-ab'],
+};
 ---
 <!doctype html>
 <html lang="sv">
@@ -21,11 +63,24 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:locale" content="sv_SE" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sollebrunns Bilverkstad" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={defaultSocialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={defaultSocialImage} />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body class="bg-[#F5F5F3] text-[#1C1C1E] font-sans antialiased">
     <slot />

@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Use the secure primary domain.
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^sollebrunnsbil\.se$ [NC]
+RewriteRule ^ https://sollebrunnsbil.se%{REQUEST_URI} [R=301,L]
+
+# Keep links indexed from the previous PHP site working.
+RewriteRule ^index\.php$ / [R=301,L]
+RewriteRule ^about\.php$ /#om [R=301,L]
+RewriteRule ^contact\.php$ /#kontakt [R=301,L]
+RewriteRule ^services\.php$ /tjanster [R=301,L]
+RewriteRule ^ad_certified\.php$ / [R=301,L]

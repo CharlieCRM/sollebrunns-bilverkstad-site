@@ -5,7 +5,7 @@
 **Kund:** Sollebrunns Bilverkstad AB  
 **Typ:** Kundhemsida (MECA-ansluten bilverkstad)  
 **Repo:** `https://github.com/CharlieCRM/sollebrunns-bilverkstad-site`  
-**Stack:** Astro 5 + Tailwind CSS + Cloudflare Pages
+**Stack:** Astro 5 + Tailwind CSS + One.com static hosting
 
 ---
 
@@ -14,8 +14,8 @@
 | | |
 |---|---|
 | **Live preview** | `https://sollebrunns-bilverkstad-site.pages.dev` |
-| **Föreslagen custom domain** | `https://sollebrunnsbil.silverpoint.se` |
-| **Status** | ✅ Färdig för första kundvisning |
+| **Kundens domän** | `https://sollebrunnsbil.se` |
+| **Status** | Färdigbyggd för One.com-publicering |
 
 ---
 
@@ -52,21 +52,21 @@
 
 ---
 
-## Kvar att göra
+## Publiceringschecklista
 
-- [ ] **Custom domain** — aktivera `sollebrunnsbil.silverpoint.se` i Cloudflare Dashboard → Workers & Pages → sollebrunns-bilverkstad-site → Custom domains (CNAME → sollebrunns-bilverkstad-site.pages.dev)
-- [ ] **Kundmail** — skicka visningslänk + offert
-- [ ] **Verifiering med kund** — bekräfta öppettider, telefon, e-post, eventuella bildjusteringar
-- [ ] **Bildrättigheter** — verifiera att `workshop-hero-2.jpg` är fri att använda innan skarp publicering
-- [ ] **Eventuella justeringar** — om kunden vill ändra texter, bilder eller priser efter visning
+- [x] Backup av befintligt One.com-webbutrymme har laddats ner.
+- [x] Produktionsbygge innehåller sitemap, robots-regler, strukturerad data och ompekningar från tidigare PHP-sidor.
+- [ ] Ladda upp innehållet i release-ZIP:en till webbroten på One.com och ersätt gamla webbplatsfiler.
+- [ ] Kontrollera startsida, `/tjanster/`, HTTPS, mobil, telefonlänk, MECA-bokning, karta, sitemap och gamla PHP-adresser efter publicering.
+- [ ] Verifiera med kunden att öppettider och användningsrätt för hero-bilden fortfarande stämmer innan skarp publicering.
 
 ---
 
 ## Viktigt
 
-- **Kundens riktiga domän `sollebrunnsbil.se` ska INTE pekas om i detta skede**
-- Detta är en Silverpoint-visningslänk under `silverpoint.se`
-- Om kunden vill ha egen domän: peka om `sollebrunnsbil.se` → `sollebrunns-bilverkstad-site.pages.dev` efter godkännande
+- Den färdiga statiska webbplatsen ska läggas i domänens webbrotsmapp på One.com.
+- Ladda upp innehållet i den byggda `dist/`-mappen, inte källkoden eller hela GitHub-repot.
+- Den inkluderade `.htaccess`-filen samlar HTTPS/primärdomän och leder gamla PHP-adresser till motsvarande nya sida.
 
 ---
 
@@ -75,7 +75,10 @@
 - **Build:** `npm run build` → `dist/`
 - **Dev:** `npm run dev` → `http://localhost:4321`
 - **Framework:** Astro 5.18.2 (static output)
-- **Hosting:** Cloudflare Pages
+- **Hosting:** One.com (statisk filhosting)
+- **Sitemap:** `sitemap-index.xml` och `sitemap-0.xml`, genererade vid build
+- **Robots:** `robots.txt` pekar på sitemap-indexet
+- **SEO:** canonical URL, Open Graph, Twitter metadata och `AutoRepair` JSON-LD
 - **Assets:** `public/assets/` (logo, hero-bild, MECA-logga, favicon)
 - **Assets-paths som används:**
   - `public/assets/logo.png` — header-logo
